@@ -7,6 +7,8 @@ namespace PhpSoftBox\Wildberries\Api;
 use PhpSoftBox\Wildberries\WildberriesApiBasesEnum;
 use PhpSoftBox\Wildberries\WildberriesApiResponse;
 
+use function array_intersect_key;
+
 final class OrdersFbsApi extends WildberriesApiSection
 {
     /**
@@ -543,6 +545,8 @@ final class OrdersFbsApi extends WildberriesApiSection
      *
      * В $query обязательны city и cargoType (1, 2 или 3).
      *
+     * @deprecated WB отключил этот endpoint. Используйте supplyShippingPoints().
+     * @see self::supplyShippingPoints()
      * @param array<string, scalar|array<array-key, scalar|null>|null> $query
      *
      * @return WildberriesApiResponse<string, mixed>
@@ -550,6 +554,27 @@ final class OrdersFbsApi extends WildberriesApiSection
     public function shippingPoints(array $query = []): WildberriesApiResponse
     {
         return $this->host(WildberriesApiBasesEnum::Marketplace)->get('/api/marketplace/v3/fbs/shipping-points', $query);
+    }
+
+    /**
+     * Получить пункты отгрузки конкретной поставки FBS.
+     *
+     * city передаётся кириллицей, officeType — строкой типов через запятую (sc, sw, pp, pfc, gpp).
+     * Дата shippingDt в формате YYYY-MM-DD обязательна для МГТ и КГТ+.
+     *
+     * @param array{city: string, officeType: string, shippingDt?: string} $query
+     * @return WildberriesApiResponse<string, mixed>
+     */
+    public function supplyShippingPoints(string $supplyId, array $query): WildberriesApiResponse
+    {
+        $path = $this->resolvePath('/api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points', [
+            'supplyId' => $supplyId,
+        ]);
+
+        return $this->host(WildberriesApiBasesEnum::Marketplace)->get(
+            $path,
+            array_intersect_key($query, ['city' => true, 'officeType' => true, 'shippingDt' => true]),
+        );
     }
 
     /**

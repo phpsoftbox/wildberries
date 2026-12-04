@@ -152,6 +152,29 @@ $response = $client->marketplace()
     ->makeDto();
 ```
 
+## Пункты отгрузки поставки FBS
+
+Для продавцов из РФ с токеном категории «Маркетплейс»:
+
+```php
+$response = $client->ordersFbs()->supplyShippingPoints('WB-GI-100', [
+    'city'       => 'Москва',
+    'officeType' => 'sc,pp',
+    'shippingDt' => '2026-12-07',
+]);
+
+$payload = $response->all();
+$points = $response->makeDto()->shippingPoints;
+```
+
+Передавайте названия населённых пунктов кириллицей. В `officeType` укажите типы через запятую
+(`sc`, `sw`, `pp`, `pfc`, `gpp`). Дата `shippingDt` в формате `YYYY-MM-DD` обязательна для МГТ и КГТ+.
+`cargoType` в запрос не входит. Клиент сохраняет все пункты ответа, включая `available: false`.
+Фильтрацию по доступности выполняет приложение.
+
+WB отключил endpoint метода `shippingPoints()` 20 ноября 2026 года. Метод помечен `@deprecated`.
+Переход WMS на `supplyShippingPoints()` выполняется отдельной задачей.
+
 ## Генерация DTO
 
 Генератор — инструмент сопровождения пакета: ему нужны `phpsoftbox/cli-app`, `phpsoftbox/code-generator`, `symfony/yaml`

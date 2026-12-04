@@ -138,7 +138,7 @@ final class WildberriesOpenApiGenerationTest extends TestCase
                 self::assertTrue(is_a($class, WildberriesDtoInterface::class, true), $class);
             }
         }
-        self::assertSame(294, $count);
+        self::assertSame(295, $count);
     }
 
     private function options(): WildberriesOpenApiDtoGeneratorOptions

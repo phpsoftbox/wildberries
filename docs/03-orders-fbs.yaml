@@ -2235,6 +2235,7 @@ paths:
       - url: https://marketplace-api.wildberries.ru
     get:
       operationId: getV3FbsShippingPoints
+      deprecated: true
       x-readonly-method: true
       x-category: marketplace
       security:
@@ -2300,6 +2301,79 @@ paths:
                   $ref: '#/components/examples/IncorrectParameter'
         '401':
           $ref: '#/components/responses/401-2'
+        '429':
+          $ref: '#/components/responses/429-2'
+  /api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points:
+    servers:
+      - url: https://marketplace-api.wildberries.ru
+    get:
+      operationId: getV3FbsSuppliesShippingPoints
+      x-readonly-method: true
+      x-category: marketplace
+      security:
+        - HeaderApiKey: []
+      tags:
+        - Поставки FBS
+      summary: Получить пункты отгрузки поставки
+      description: Метод возвращает пункты отгрузки конкретной поставки FBS для продавцов из России.
+      parameters:
+        - name: supplyId
+          in: path
+          required: true
+          description: ID поставки
+          example: WB-GI-100
+          schema:
+            type: string
+        - name: city
+          in: query
+          required: true
+          description: Населённый пункт отгрузки поставки, кириллица
+          example: Москва
+          schema:
+            type: string
+        - name: officeType
+          in: query
+          required: true
+          description: Типы пунктов отгрузки через запятую. Допустимые значения — sc, sw, pp, pfc, gpp.
+          example: 'sc,pp'
+          schema:
+            type: string
+        - name: shippingDt
+          in: query
+          description: Дата отгрузки в формате YYYY-MM-DD. Обязательна для МГТ (cargoType = 1) и КГТ+ (cargoType = 3).
+          example: '2026-08-31'
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Успешно
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplyShippingPointsResponse'
+        '400':
+          description: Неправильный запрос
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/401-2'
+        '403':
+          $ref: '#/components/responses/AccessDenied'
+        '404':
+          description: Поставка не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: В поставке нет сборочных заданий
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '429':
           $ref: '#/components/responses/429-2'
   /api/marketplace/v3/fbs/supplies/shipping-method:
@@ -5989,6 +6063,59 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ShippingPoint'
+    SupplyShippingPointsResponse:
+      type: object
+      required:
+        - shippingPoints
+      properties:
+        shippingPoints:
+          description: Список пунктов отгрузки поставки
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplyShippingPoint'
+    SupplyShippingPoint:
+      description: Данные пункта отгрузки поставки
+      type: object
+      required:
+        - id
+        - name
+        - address
+        - city
+        - officeType
+        - latitude
+        - longitude
+        - fulfillment
+        - available
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: ID пункта отгрузки
+        name:
+          type: string
+          description: Название
+        address:
+          type: string
+          description: Адрес
+        city:
+          type: string
+          description: Населённый пункт
+        officeType:
+          type: string
+          enum: [sc, sw, pp, pfc, gpp]
+          description: Тип пункта отгрузки
+        latitude:
+          type: number
+          description: Широта
+        longitude:
+          type: number
+          description: Долгота
+        fulfillment:
+          type: boolean
+          description: Доступна ли услуга «Фулфилмент в СЦ»
+        available:
+          type: boolean
+          description: Доступен ли пункт для отгрузки поставки
     SupplySpotQRCode:
       type: object
       required:

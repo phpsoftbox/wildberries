@@ -57,7 +57,6 @@ final class WildberriesOpenApiMethodsTest extends TestCase
      *
      * @see GeneralApi::tariffConstructorOptions()
      * @see ProductsApi::recommendationsList()
-     * @see OrdersFbsApi::shippingPoints()
      * @see OrdersDbwApi::dbwOrdersStatusDeliver()
      * @see OrdersDbsApi::dbsOrdersFinalPrice()
      * @see InStorePickupApi::clickCollectOrdersFinalPrice()
@@ -113,7 +112,6 @@ final class WildberriesOpenApiMethodsTest extends TestCase
         yield 'Products::recommendationsList' => ['products', 'recommendationsList', 'POST', 'content-api.wildberries.ru', '/api/content/v1/recommendations/list', false];
         yield 'Products::recommendationsSet' => ['products', 'recommendationsSet', 'POST', 'content-api.wildberries.ru', '/api/content/v1/recommendations/set', false];
         yield 'Products::uploadTaskB2bWholesale' => ['products', 'uploadTaskB2bWholesale', 'POST', 'discounts-prices-api.wildberries.ru', '/api/discounts-prices/v1/upload/task/b2b/wholesale', false];
-        yield 'OrdersFbs::shippingPoints' => ['ordersFbs', 'shippingPoints', 'GET', 'marketplace-api.wildberries.ru', '/api/marketplace/v3/fbs/shipping-points', false];
         yield 'OrdersFbs::updateSuppliesShippingMethod' => ['ordersFbs', 'updateSuppliesShippingMethod', 'PATCH', 'marketplace-api.wildberries.ru', '/api/marketplace/v3/fbs/supplies/shipping-method', false];
         yield 'OrdersFbs::updateSuppliesWaybill' => ['ordersFbs', 'updateSuppliesWaybill', 'PATCH', 'marketplace-api.wildberries.ru', '/api/marketplace/v3/fbs/supplies/waybill', false];
         yield 'OrdersFbs::countriesOksm' => ['ordersFbs', 'countriesOksm', 'GET', 'marketplace-api.wildberries.ru', '/api/marketplace/v3/fbs/dictionaries/countries/oksm', false];
@@ -152,6 +150,7 @@ final class WildberriesOpenApiMethodsTest extends TestCase
      * Устаревший wrapper остаётся на прежнем host и URL, сохраняет аргументы и явно помечен deprecated.
      *
      * @see OrdersDbwApi::dbwOrdersByOrderIdAssemble()
+     * @see OrdersFbsApi::shippingPoints()
      * @see ReportsApi::supplierStocks()
      * @see WildberriesApiResponse::makeDto()
      */
@@ -191,6 +190,8 @@ final class WildberriesOpenApiMethodsTest extends TestCase
     /** @return iterable<string, array{string, string, string, string, string}> */
     public static function legacyOperations(): iterable
     {
+        yield 'OrdersFbsApi::shippingPoints' => ['ordersFbs', 'shippingPoints', 'GET', 'marketplace-api.wildberries.ru', '/api/marketplace/v3/fbs/shipping-points'];
+
         $audit = json_decode(file_get_contents(dirname(__DIR__) . '/docs/upstream/2026-09-07/audit.json'), true, flags: JSON_THROW_ON_ERROR);
         foreach ($audit['sections'] as $section => $entry) {
             foreach ($entry['removed'] as $operation) {

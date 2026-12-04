@@ -137,6 +137,7 @@ use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\PostMarketplaceV3FbsSet
 use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\PUTApiMarketplaceV3OrdersOrderIdMetaCustomsDeclarationResponse;
 use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\PutV3FbsSuppliesSupplyIdSpotResponse;
 use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\ShippingPointsResponse;
+use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\SupplyShippingPointsResponse;
 use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\SupplySpotDataResponse;
 use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\SupplySpotQRCode;
 use PhpSoftBox\Wildberries\Dto\OrdersFbs\Api\Marketplace\UpdateSuppliesResponse;
@@ -354,6 +355,7 @@ final class WildberriesResponseDtoMap
         'GET /api/marketplace/v3/fbs/settings/autoreturns'                          => GetMarketplaceV3FbsSettingsAutoreturnsResponse::class,
         'GET /api/marketplace/v3/fbs/settings/autoreturns/subcategories/restricted' => GetMarketplaceV3FbsSettingsAutoreturnsSubcategoriesRestrictedResponse::class,
         'GET /api/marketplace/v3/fbs/shipping-points'                               => ShippingPointsResponse::class,
+        'GET /api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points'           => SupplyShippingPointsResponse::class,
         'GET /api/marketplace/v3/fbs/supplies/{supplyId}/stickers/spot'             => SupplySpotQRCode::class,
         'GET /api/marketplace/v3/supplies/{supplyId}/order-ids'                     => V3SupplyOrderIDsAPI::class,
         'GET /api/tariffs/v1/acceptance/coefficients'                               => GetV1AcceptanceCoefficientsResponse::class,
@@ -658,6 +660,7 @@ final class WildberriesResponseDtoMap
         '~^DELETE /api/v3/supplies/[^/]+/trbx$~'                              => DELETEApiV3SuppliesSupplyIdTrbxResponse::class,
         '~^DELETE /api/v3/warehouses/[^/]+$~'                                 => DELETEApiV3WarehousesWarehouseIdResponse::class,
         '~^DELETE /content/v2/tag/[^/]+$~'                                    => ResponseContentError::class,
+        '~^GET /api/marketplace/v3/fbs/supplies/[^/]+/shipping\\-points$~'    => SupplyShippingPointsResponse::class,
         '~^GET /api/marketplace/v3/fbs/supplies/[^/]+/stickers/spot$~'        => SupplySpotQRCode::class,
         '~^GET /api/marketplace/v3/supplies/[^/]+/order\\-ids$~'              => V3SupplyOrderIDsAPI::class,
         '~^GET /api/v1/acceptance_report/tasks/[^/]+/download$~'              => GetV1AcceptanceReportTasksTaskIdDownloadResponse::class,
